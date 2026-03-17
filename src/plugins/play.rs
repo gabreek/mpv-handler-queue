@@ -195,7 +195,7 @@ pub fn exec(proto: &Protocol, config: &Config) -> Result<(), Error> {
                         options_obj.insert("audio-file".to_string(), json!(audio));
                     }
 
-                    let load_command = json!({ "command": ["loadfile", video_url, "append", options_obj] });
+                    let load_command = json!({ "command": ["loadfile", video_url, "append", -1, options_obj] });
                     let set_playlist_title_command = json!({ "command": ["set_property", "playlist/-1/title", display_title] }); // Use display_title for playlist
 
                     stream.write_all((load_command.to_string() + "
@@ -353,7 +353,7 @@ fn handle_playlist_in_new_instance(
             // 1. Load the first video (don't pre-extract, let mpv do it)
             let (first_title, first_url) = &playlist_entries[0];
             println!("Playing: {}", first_url);
-            let first_cmd = json!({ "command": ["loadfile", first_url, "replace", { "title": first_title }] });
+            let first_cmd = json!({ "command": ["loadfile", first_url, "replace", -1, { "title": first_title }] });
             s.write_all((first_cmd.to_string() + "
 ").as_bytes())?;
 
@@ -366,7 +366,7 @@ fn handle_playlist_in_new_instance(
                     opts.insert("audio-file".to_string(), json!(audio));
                 }
 
-                let load_cmd = json!({ "command": ["loadfile", video_url, "append", opts] });
+                let load_cmd = json!({ "command": ["loadfile", video_url, "append", -1, opts] });
                 let set_playlist_title_cmd = json!({ "command": ["set_property", "playlist/-1/title", video_title] });
 
                 if let Err(e) = s.write_all((load_cmd.to_string() + "
